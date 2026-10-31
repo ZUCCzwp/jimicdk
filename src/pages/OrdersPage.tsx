@@ -1,5 +1,5 @@
 import { ArrowsClockwise, CopySimple, Prohibit, Trash } from "@phosphor-icons/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "@/api/client";
 import {
@@ -41,6 +41,8 @@ export function OrdersPage() {
   const [refreshed, setRefreshed] = useState<RefreshCdkResp | null>(null);
   const [copied, setCopied] = useState(false);
   const [accountTasks, setAccountTasks] = useState<TaskView[]>([]);
+  const [focusCodes, setFocusCodes] = useState<string[]>([]);
+  const listRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     if (!user) {
@@ -86,6 +88,7 @@ export function OrdersPage() {
       return;
     }
     trackMany(parsed.codes);
+    setFocusCodes(parsed.codes);
     setFormError(null);
     setTruncated(parsed.truncated);
   }
@@ -119,6 +122,7 @@ export function OrdersPage() {
   }
 
   const found = tasks.length;
+  const focusSet = useMemo(() => new Set(focusCodes), [focusCodes]);
 
   const sortedCodes = useMemo(() => {
     const map = new Map(tasks.map((item) => [item.cdk_code, item]));
@@ -132,10 +136,22 @@ export function OrdersPage() {
       if (status === "failed") return 3;
       return 4;
     };
-    return [...codes].sort(
-      (a, b) => rank(map.get(a)?.task_status) - rank(map.get(b)?.task_status),
-    );
-  }, [codes, tasks, accountTasks]);
+    const focused = focusCodes.filter((code) => codes.includes(code));
+    const rest = codes.filter((code) => !focusSet.has(code));
+    rest.sort((a, b) => rank(map.get(a)?.task_status) - rank(map.get(b)?.task_status));
+    return [...focused, ...rest];
+  }, [codes, tasks, accountTasks, focusCodes, focusSet]);
+
+  useEffect(() => {
+    if (focusCodes.length === 0) return;
+    const first = focusCodes.find((code) => codes.includes(code));
+    if (!first || !listRef.current) return;
+    const frame = window.requestAnimationFrame(() => {
+      const node = listRef.current?.querySelector(`[data-cdk="${CSS.escape(first)}"]`);
+      node?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [focusCodes, codes]);
 
   function liveLabel(status?: TaskStatus) {
     if (status === "await_confirm") return t("orders.liveConfirm");
@@ -248,94 +264,112 @@ export function OrdersPage() {
           </div>
         </div>
       ) : (
-        <ul className="mt-6 grid gap-4">
+        <ul ref={listRef} className="mt-6 grid gap-4">
           {sortedCodes.map((cdkCode) => {
             const task = byCode.get(cdkCode);
             const localOnly = !accountCodes.includes(cdkCode);
-            const active = isInProgress(task?.task_status);
-            const hot = isProcessingHot(task?.task_status);
-            const live = liveLabel(task?.task_status);
+            const focused = focusSet.has(cdkCode);
+            const looking = !task && (loading || focused);
+            const live = isInProgress(task?.task_status) || looking;
+            const hot = isProcessingHot(task?.task_status) || looking;
+            const label =
+              liveLabel(task?.task_status) ??
+              (loading && !task ? t("orders.looking") : null) ??
+              (focused ? t("orders.justQueried") : null);
             return (
-              <li key={cdkCode}>
+              <li key={cdkCode} data-cdk={cdkCode}>
                 <div
-                  className={`order-card rounded-3xl border border-border/80 bg-surface p-5${
-                    active ? " order-card--active" : ""
-                  }${hot ? " order-card--hot" : ""}`}
+                  className={[
+                    "order-card rounded-3xl p-5",
+                    live ? "order-card--live" : "",
+                    hot ? "order-card--hot" : "",
+                    focused ? "order-card--focus" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
                 >
-                  <div className="relative flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate font-mono text-base font-medium">{cdkCode}</p>
-                      <p className="mt-1 text-sm text-muted">
-                        {task?.plan_type
-                          ? `${planLabel(task.plan_type)}  ${task.account_email}`
-                          : loading
-                            ? t("orders.looking")
-                            : t("orders.notFound")}
-                      </p>
-                      {live ? (
-                        <p className="order-card__live-label">
-                          <span className="order-card__live-dot" />
-                          {live}
-                        </p>
-                      ) : null}
-                      {task?.task_status === "completed" && (task.completed_at || task.updated_at) ? (
-                        <p className="mt-1 text-sm text-muted">
-                          {t("orders.redeemedAt", { time: task.completed_at || task.updated_at })}
-                        </p>
-                      ) : null}
-                    </div>
-                    <div className="relative flex shrink-0 items-center gap-2">
-                      {task?.task_status ? (
-                        <StatusBadge size="lg" status={task.task_status} />
-                      ) : loading ? (
-                        <Spinner size="sm" />
-                      ) : null}
-                      {task && isCancellable(task.task_status) && (
-                        <Button
-                          isIconOnly
-                          aria-label={t("orders.cancelAria")}
-                          size="lg"
-                          variant="ghost"
-                          onPress={() => navigate(`/cancel?cdk=${encodeURIComponent(cdkCode)}`)}
-                        >
-                          <Prohibit size={16} />
-                        </Button>
-                      )}
-                      {isRefreshable(task?.task_status) && (
-                        <Button
-                          isIconOnly
-                          aria-label={t("orders.refreshAria")}
-                          isPending={refreshing === cdkCode}
-                          size="lg"
-                          variant="ghost"
-                          onPress={() => void onRefresh(cdkCode)}
-                        >
-                          <ArrowsClockwise size={16} />
-                        </Button>
-                      )}
-                      {localOnly && (!task || isTerminal(task.task_status)) && (
-                        <Button
-                          isIconOnly
-                          aria-label={t("orders.removeAria")}
-                          size="lg"
-                          variant="ghost"
-                          onPress={() => drop(cdkCode)}
-                        >
-                          <Trash size={16} />
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-                  {task?.challenge ? (
-                    <ChallengePrompt
-                      cdkCode={cdkCode}
-                      challenge={task.challenge}
-                      taskId={task.task_id}
-                    />
+                  {live ? (
+                    <>
+                      <span aria-hidden className="order-card__sheen" />
+                      <span aria-hidden className="order-card__ring" />
+                    </>
                   ) : null}
-                  {task?.failure_reason && (
-                    <p className="mt-3 text-sm text-danger">{tb(task.failure_reason)}</p>
-                  )}
+                  <div className="relative z-[1]">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate font-mono text-base font-medium">{cdkCode}</p>
+                        <p className="mt-1 text-sm text-muted">
+                          {task?.plan_type
+                            ? `${planLabel(task.plan_type)}  ${task.account_email}`
+                            : loading
+                              ? t("orders.looking")
+                              : t("orders.notFound")}
+                        </p>
+                        {label ? (
+                          <p className="order-card__live-label">
+                            <span className="order-card__live-dot" />
+                            {label}
+                          </p>
+                        ) : null}
+                        {task?.task_status === "completed" && (task.completed_at || task.updated_at) ? (
+                          <p className="mt-1 text-sm text-muted">
+                            {t("orders.redeemedAt", { time: task.completed_at || task.updated_at })}
+                          </p>
+                        ) : null}
+                      </div>
+                      <div className="relative flex shrink-0 items-center gap-2">
+                        {task?.task_status ? (
+                          <StatusBadge size="lg" status={task.task_status} />
+                        ) : loading ? (
+                          <Spinner size="sm" />
+                        ) : null}
+                        {task && isCancellable(task.task_status) && (
+                          <Button
+                            isIconOnly
+                            aria-label={t("orders.cancelAria")}
+                            size="lg"
+                            variant="ghost"
+                            onPress={() => navigate(`/cancel?cdk=${encodeURIComponent(cdkCode)}`)}
+                          >
+                            <Prohibit size={16} />
+                          </Button>
+                        )}
+                        {isRefreshable(task?.task_status) && (
+                          <Button
+                            isIconOnly
+                            aria-label={t("orders.refreshAria")}
+                            isPending={refreshing === cdkCode}
+                            size="lg"
+                            variant="ghost"
+                            onPress={() => void onRefresh(cdkCode)}
+                          >
+                            <ArrowsClockwise size={16} />
+                          </Button>
+                        )}
+                        {localOnly && (!task || isTerminal(task.task_status)) && (
+                          <Button
+                            isIconOnly
+                            aria-label={t("orders.removeAria")}
+                            size="lg"
+                            variant="ghost"
+                            onPress={() => drop(cdkCode)}
+                          >
+                            <Trash size={16} />
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                    {task?.challenge ? (
+                      <ChallengePrompt
+                        cdkCode={cdkCode}
+                        challenge={task.challenge}
+                        taskId={task.task_id}
+                      />
+                    ) : null}
+                    {task?.failure_reason && (
+                      <p className="mt-3 text-sm text-danger">{tb(task.failure_reason)}</p>
+                    )}
+                  </div>
                 </div>
               </li>
             );

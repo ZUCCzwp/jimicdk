@@ -175,6 +175,7 @@ export const zh = {
   "orders.liveProcessing": "处理中，请稍候",
   "orders.liveQueued": "排队中",
   "orders.liveConfirm": "待你确认 / 验证",
+  "orders.justQueried": "本次查询",
 
   "cancel.title": "取消任务",
   "cancel.lead": "先查状态，确认还在排队后再取消。取消后卡密可以重新提交。",
@@ -912,6 +913,7 @@ export const en: Record<keyof typeof zh, string> = {
   "orders.liveProcessing": "Processing — please wait",
   "orders.liveQueued": "In queue",
   "orders.liveConfirm": "Action needed",
+  "orders.justQueried": "This lookup",
 
   "cancel.title": "Cancel task",
   "cancel.lead": "Look up the status first. You can cancel only while it is still queued. The code can be submitted again afterwards.",
