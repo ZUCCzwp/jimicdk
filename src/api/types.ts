@@ -369,13 +369,13 @@ export function planLabel(plan?: string | null): string {
   return PLAN_DISPLAY[plan] ?? plan.toUpperCase();
 }
 
-export function isTerminal(status: TaskStatus): boolean {
+export function isTerminal(status?: TaskStatus): boolean {
   return status === "completed" || status === "failed";
 }
 
 /** Queued or actively running — not finished yet. */
 export function isInProgress(status?: TaskStatus): boolean {
-  return Boolean(status) && !isTerminal(status!);
+  return Boolean(status) && !isTerminal(status);
 }
 
 /** Hot path: payment / processing / waiting for user confirm. */
