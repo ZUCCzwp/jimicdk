@@ -12,6 +12,7 @@ import {
   ShoppingCart,
   SignIn,
   SignOut,
+  Snowflake,
   Storefront,
   Sun,
   Translate,
@@ -20,6 +21,12 @@ import {
 } from "@phosphor-icons/react";
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
+import {
+  ChristmasGarland,
+  ChristmasHolly,
+  ChristmasSantaHat,
+  ChristmasSnowfall,
+} from "@/components/ChristmasDecor";
 import { AnimatedOutlet } from "@/components/AnimatedOutlet";
 import { NewbieWelcome } from "@/components/NewbieWelcome";
 import { QueueStatusChip } from "@/components/QueueStatusChip";
@@ -31,7 +38,16 @@ import { useOnboarding } from "@/hooks/useOnboarding";
 import { useUser } from "@/hooks/useUser";
 import { useI18n } from "@/i18n";
 import type { MsgKey } from "@/i18n/messages";
-import { cartCount, getCart, onCartChange, getTheme, setTheme, type Theme } from "@/lib/storage";
+import {
+  cartCount,
+  getCart,
+  getChristmasDecor,
+  getTheme,
+  onCartChange,
+  setChristmasDecor,
+  setTheme,
+  type Theme,
+} from "@/lib/storage";
 import FooterSocialLinks from "@/components/FooterSocialLinks";
 
 type NavItem = { to: string; id: string; label: MsgKey; icon: ComponentType<{ size: number; weight: "bold" }> };
@@ -63,6 +79,7 @@ export function AppShell() {
   const { readyForNotices } = useOnboarding();
   const { locale, setLocale, t } = useI18n();
   const [theme, setThemeState] = useState<Theme>(() => getTheme());
+  const [xmasOn, setXmasOn] = useState<boolean>(() => getChristmasDecor());
   const [cartQty, setCartQty] = useState(() => cartCount());
   const [menuOpen, setMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -75,6 +92,10 @@ export function AppShell() {
   useEffect(() => {
     setTheme(theme);
   }, [theme]);
+
+  useEffect(() => {
+    setChristmasDecor(xmasOn);
+  }, [xmasOn]);
 
   useEffect(() => onCartChange(() => setCartQty(cartCount(getCart()))), []);
 
@@ -101,10 +122,14 @@ export function AppShell() {
 
   return (
     <div className="flex min-h-[100dvh] flex-col text-foreground">
+      {xmasOn ? <ChristmasSnowfall /> : null}
       <header className="app-header">
         <div className="app-header-inner grid h-20 w-full grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8">
           <NavLink className="group flex shrink-0 items-center gap-2.5 justify-self-start text-foreground" to="/">
-            <BrandLogo className="size-9 transition-transform group-hover:scale-110" />
+            <span className="relative inline-flex shrink-0">
+              <BrandLogo className="size-9 transition-transform group-hover:scale-110" />
+              {xmasOn ? <ChristmasSantaHat /> : null}
+            </span>
             <span className="text-lg font-semibold tracking-tight">Viraltok CDK</span>
           </NavLink>
 
@@ -254,6 +279,7 @@ export function AppShell() {
             )}
           </div>
         </div>
+        {xmasOn ? <ChristmasGarland /> : null}
       </header>
 
       <NewbieWelcome />
@@ -372,11 +398,29 @@ export function AppShell() {
           </div>
 
           <div className="relative z-10 mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/70 pt-8 sm:flex-row sm:items-center">
-            <p className="text-sm text-muted">
-              © {new Date().getFullYear()} Viraltok CDK. All rights reserved.
-            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+              <p className="text-sm text-muted">
+                © {new Date().getFullYear()} Viraltok CDK. All rights reserved.
+              </p>
+              {xmasOn ? (
+                <span className="xmas-badge">
+                  <ChristmasHolly className="h-3.5 w-auto" />
+                  <span>{t("xmas.greeting")}</span>
+                </span>
+              ) : null}
+            </div>
 
             <div className="flex items-center gap-2">
+              <button
+                className={`footer-toggle-btn ${xmasOn ? "footer-toggle-btn--xmas-active" : ""}`}
+                type="button"
+                aria-label={xmasOn ? t("xmas.hide") : t("xmas.show")}
+                aria-pressed={xmasOn}
+                title={xmasOn ? t("xmas.hide") : t("xmas.show")}
+                onClick={() => setXmasOn((prev) => !prev)}
+              >
+                <Snowflake size={18} weight={xmasOn ? "fill" : "bold"} />
+              </button>
               <button
                 className="footer-toggle-btn"
                 type="button"

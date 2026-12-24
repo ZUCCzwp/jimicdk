@@ -361,3 +361,22 @@ export function onOnboardingChange(fn: () => void): () => void {
     window.removeEventListener("storage", fn);
   };
 }
+
+const XMAS_DECOR = "jimicdk.xmas";
+
+export function getChristmasDecor(): boolean {
+  try {
+    const raw = localStorage.getItem(XMAS_DECOR);
+    return raw === null ? true : raw === "1";
+  } catch {
+    return true;
+  }
+}
+
+export function setChristmasDecor(enabled: boolean): void {
+  try {
+    localStorage.setItem(XMAS_DECOR, enabled ? "1" : "0");
+  } catch {
+    /* ignore */
+  }
+}
