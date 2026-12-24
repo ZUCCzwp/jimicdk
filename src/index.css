@@ -1090,6 +1090,100 @@ details summary {
   background: color-mix(in oklab, #dc2626 18%, transparent);
 }
 
+.xmas-promo-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 2.35rem;
+  padding: 0.4rem 2.75rem 0.4rem 1rem;
+  color: #fff7ed;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  background: linear-gradient(95deg, #991b1b 0%, #b91c1c 48%, #14532d 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.xmas-promo-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  text-align: center;
+}
+
+.xmas-promo-bar__text {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-weight: 500;
+}
+
+.xmas-promo-bar__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.45rem;
+  border: 1px dashed rgba(254, 240, 138, 0.7);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fef08a;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.xmas-promo-bar__code:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: #fef08a;
+  transform: translateY(-0.5px);
+}
+
+.xmas-promo-bar__code:focus-visible {
+  outline: 2px solid #fef08a;
+  outline-offset: 2px;
+}
+
+.xmas-promo-bar__close {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  color: rgba(255, 247, 237, 0.82);
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.xmas-promo-bar__close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.xmas-promo-bar__close:focus-visible {
+  outline: 2px solid #fef08a;
+  outline-offset: 1px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .xmas-snow {
     display: none;
@@ -1099,7 +1193,9 @@ details summary {
     animation: none;
   }
 
-  .xmas-santa-hat {
+  .xmas-santa-hat,
+  .xmas-promo-bar__code,
+  .xmas-promo-bar__close {
     transition: none;
   }
 }

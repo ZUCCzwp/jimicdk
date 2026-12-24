@@ -1,4 +1,6 @@
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { Check, Copy, Gift, X } from "@phosphor-icons/react";
+import { useI18n } from "@/i18n";
 
 type FlakeSpec = {
   id: number;
@@ -202,5 +204,107 @@ export function ChristmasHolly({ className = "" }: { className?: string }) {
       <circle cx="15.4" cy="13.4" r="0.65" fill="#fecaca" />
       <circle cx="19.4" cy="13.4" r="0.65" fill="#fecaca" />
     </svg>
+  );
+}
+
+const PROMO_CODE = "XMAS2026";
+const PROMO_DISMISS_KEY = "jimicdk.promoDismissed";
+const PROMO_EXPIRES_AT = Date.parse("2026-12-31T23:59:59+08:00");
+
+function isPromoDismissed(): boolean {
+  try {
+    return localStorage.getItem(PROMO_DISMISS_KEY) === PROMO_CODE;
+  } catch {
+    return false;
+  }
+}
+
+async function copyPromoCode(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    /* fallback below */
+  }
+  try {
+    const el = document.createElement("textarea");
+    el.value = text;
+    el.setAttribute("readonly", "");
+    el.style.position = "fixed";
+    el.style.opacity = "0";
+    document.body.appendChild(el);
+    el.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(el);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Dismissible top announcement bar for the Christmas discount code. */
+export function ChristmasPromoBar() {
+  const { t } = useI18n();
+  const [visible, setVisible] = useState(
+    () => Date.now() <= PROMO_EXPIRES_AT && !isPromoDismissed(),
+  );
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
+  if (!visible) return null;
+
+  async function handleCopy() {
+    const ok = await copyPromoCode(PROMO_CODE);
+    if (ok) setCopied(true);
+  }
+
+  function handleDismiss() {
+    try {
+      localStorage.setItem(PROMO_DISMISS_KEY, PROMO_CODE);
+    } catch {
+      /* ignore */
+    }
+    setVisible(false);
+  }
+
+  return (
+    <div className="xmas-promo-bar" role="region" aria-label={t("xmas.promoAria")}>
+      <div className="xmas-promo-bar__inner">
+        <Gift className="shrink-0" size={16} weight="fill" aria-hidden="true" />
+        <p className="xmas-promo-bar__text">
+          <span>{t("xmas.promoPrefix")}</span>
+          <button
+            className="xmas-promo-bar__code"
+            type="button"
+            title={copied ? t("refresh.copied") : t("refresh.copy")}
+            aria-label={`${copied ? t("refresh.copied") : t("refresh.copy")} ${PROMO_CODE}`}
+            onClick={handleCopy}
+          >
+            <span>{PROMO_CODE}</span>
+            {copied ? (
+              <Check size={13} weight="bold" aria-hidden="true" />
+            ) : (
+              <Copy size={13} weight="bold" aria-hidden="true" />
+            )}
+          </button>
+          <span>{copied ? t("xmas.promoCopied") : t("xmas.promoSuffix")}</span>
+        </p>
+      </div>
+      <button
+        className="xmas-promo-bar__close"
+        type="button"
+        aria-label={t("xmas.promoClose")}
+        onClick={handleDismiss}
+      >
+        <X size={15} weight="bold" aria-hidden="true" />
+      </button>
+    </div>
   );
 }
