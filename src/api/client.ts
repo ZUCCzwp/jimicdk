@@ -27,7 +27,9 @@ import {
   type ShopOrderResp,
   type ShopOrdersResp,
   type ShopReductionCodePreviewResp,
+  type AdminReductionCodeListResp,
   type AdminReductionCodeResp,
+  type AdminReductionCodeSaveReq,
   type UserWalletResp,
   type VerifyCdkResp,
 	type NotificationResp,
@@ -222,11 +224,34 @@ export const api = {
   adminReductionCode() {
     return request<AdminReductionCodeResp>("/admin/reduction-code", { auth: true });
   },
-  adminUpdateReductionCode(body: { enabled: boolean; code: string; amount_cents: number; expires_at: string }) {
+  adminUpdateReductionCode(body: AdminReductionCodeSaveReq) {
     return request<AdminReductionCodeResp>("/admin/reduction-code", {
       method: "PUT",
       auth: true,
       body: JSON.stringify(body),
+    });
+  },
+  adminListReductionCodes() {
+    return request<AdminReductionCodeListResp>("/admin/reduction-codes", { auth: true });
+  },
+  adminCreateReductionCode(body: AdminReductionCodeSaveReq) {
+    return request<AdminReductionCodeResp>("/admin/reduction-codes", {
+      method: "POST",
+      auth: true,
+      body: JSON.stringify(body),
+    });
+  },
+  adminUpdateReductionCodeById(id: number, body: AdminReductionCodeSaveReq) {
+    return request<AdminReductionCodeResp>(`/admin/reduction-codes/${id}`, {
+      method: "PUT",
+      auth: true,
+      body: JSON.stringify(body),
+    });
+  },
+  adminDeleteReductionCode(id: number) {
+    return request<{ ok: boolean }>(`/admin/reduction-codes/${id}`, {
+      method: "DELETE",
+      auth: true,
     });
   },
   async adminShopUpload(file: File) {

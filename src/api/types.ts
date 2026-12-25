@@ -273,12 +273,24 @@ export type ShopReductionCodePreviewResp = {
   final_cents: number;
 };
 
+export type AdminReductionCodeSaveReq = {
+  enabled: boolean;
+  code: string;
+  amount_cents: number;
+  expires_at: string;
+};
+
 export type AdminReductionCodeResp = {
+  id: number;
   enabled: boolean;
   code: string;
   amount_cents: number;
   expires_at?: string;
   updated_at?: string;
+};
+
+export type AdminReductionCodeListResp = {
+  items: AdminReductionCodeResp[];
 };
 
 export type ShopOrderResp = {
