@@ -2,6 +2,7 @@ import { Navigate, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   CaretDown,
   FolderOpen,
+  Key,
   List,
   ListChecks,
   Megaphone,
@@ -39,6 +40,7 @@ const nav: NavItem[] = [
   { to: "/admin/tasks", id: "tasks", label: "admin.nav.tasks", icon: ListChecks },
   { to: "/admin/notifications", id: "notifications", label: "admin.nav.notifications", icon: Megaphone },
   { to: "/admin/reduction-code", id: "reduction-code", label: "admin.nav.reduction_code" as MsgKey, icon: List },
+  { to: "/admin/password", id: "password", label: "admin.nav.password" as MsgKey, icon: Key },
 ];
 
 function itemActive(item: NavItem, pathname: string) {

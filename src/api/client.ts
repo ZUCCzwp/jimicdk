@@ -144,6 +144,13 @@ export const api = {
       body: JSON.stringify({ username, password }),
     });
   },
+  adminChangePassword(currentPassword: string, newPassword: string) {
+    return request<AdminLoginResp>("/admin/password", {
+      method: "POST",
+      auth: true,
+      body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
+    });
+  },
   adminPool() {
     return request<AdminPoolResp>("/admin/pool", { auth: true });
   },

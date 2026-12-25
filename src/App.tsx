@@ -24,6 +24,9 @@ const AdminNotificationsPage = lazy(() =>
 const AdminReductionCodePage = lazy(() =>
   import("@/pages/AdminReductionCodePage").then((m) => ({ default: m.AdminReductionCodePage })),
 );
+const AdminPasswordPage = lazy(() =>
+  import("@/pages/AdminPasswordPage").then((m) => ({ default: m.AdminPasswordPage })),
+);
 const AccountPage = lazy(() =>
   import("@/pages/AccountPage").then((m) => ({ default: m.AccountPage })),
 );
@@ -82,6 +85,7 @@ export default function App() {
             <Route path="notifications" element={<AdminNotificationsPage />} />
             <Route path="tasks" element={<AdminTasksPage />} />
             <Route path="reduction-code" element={<AdminReductionCodePage />} />
+            <Route path="password" element={<AdminPasswordPage />} />
           </Route>
           <Route element={<AppShell />}>
             <Route path="/" element={<Navigate to="/shop" replace />} />
