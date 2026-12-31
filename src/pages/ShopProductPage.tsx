@@ -237,7 +237,7 @@ export function ShopProductPage() {
           )}
         </Surface>
 
-        <Surface className="rounded-3xl p-6 md:p-9">
+        <Surface className="min-w-0 rounded-3xl p-5 sm:p-6 md:p-9">
           <p className="text-sm font-medium text-muted">{planLabel(product.plan_type)}</p>
           {product.tags?.length ? (
             <div className="mt-3 flex flex-wrap gap-1.5">

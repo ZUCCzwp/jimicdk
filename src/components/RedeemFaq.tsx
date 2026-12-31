@@ -10,7 +10,7 @@ export function RedeemFaq() {
   const { t } = useI18n();
 
   return (
-    <Surface className="rounded-3xl p-6 md:p-8">
+    <Surface className="rounded-3xl p-5 sm:p-6 md:p-8">
       <h2 className="text-xl font-semibold tracking-tight">{t("faq.title")}</h2>
       <p className="mt-1 text-sm leading-relaxed text-muted">{t("faq.lead")}</p>
 

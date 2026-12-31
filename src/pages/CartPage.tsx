@@ -162,13 +162,13 @@ export function CartPage() {
         </Alert>
       )}
 
-      <Surface className="rounded-3xl p-6 md:p-9">
-        <div className="flex items-center justify-between gap-3">
+      <Surface className="min-w-0 rounded-3xl p-5 sm:p-6 md:p-9">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <ShoppingCart size={28} weight="bold" />
             <h2 className="text-xl font-semibold">{t("shop.cart")}</h2>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Link className="button button--ghost inline-flex items-center gap-2" to="/shop">
               <Storefront size={18} weight="bold" />
               {t("cart.goShop")}
@@ -201,7 +201,7 @@ export function CartPage() {
                         {product ? usd(product.price_cents * item.quantity) : ""}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-end gap-2 sm:justify-start">
                       <Button
                         isIconOnly
                         size="lg"
@@ -317,6 +317,7 @@ export function CartPage() {
                 ) : null}
               </div>
               <Button
+                className="w-full sm:w-auto"
                 isDisabled={!catalog?.stripe_on && stripeDue > 0}
                 isPending={busy}
                 size="lg"

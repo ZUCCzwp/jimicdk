@@ -43,8 +43,8 @@ export function AdminLoginPage() {
   }
 
   return (
-    <div className="page-enter flex min-h-[100dvh] items-center justify-center px-5 py-12 text-foreground">
-      <Surface className="w-full max-w-md rounded-3xl bg-surface/80 p-8 backdrop-blur-md md:p-10">
+    <div className="page-enter flex min-h-[100dvh] items-center justify-center px-4 py-8 text-foreground sm:px-5 sm:py-12">
+      <Surface className="w-full max-w-md rounded-3xl bg-surface/80 p-6 backdrop-blur-md sm:p-8 md:p-10">
         <div className="flex items-center gap-3">
           <BrandLogo className="size-10" />
           <div>

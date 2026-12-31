@@ -262,8 +262,8 @@ export function AdminProductsPage() {
       )}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <Surface className="rounded-3xl p-6 md:p-8">
-          <div className="flex items-center justify-between gap-3">
+        <Surface className="min-w-0 rounded-3xl p-5 sm:p-6 md:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <Storefront size={28} weight="bold" />
               <h2 className="text-xl font-semibold">{t("admin.products.title")}</h2>
@@ -317,7 +317,7 @@ export function AdminProductsPage() {
           )}
         </Surface>
 
-        <Surface className="rounded-3xl p-6 md:p-8">
+        <Surface className="min-w-0 rounded-3xl p-5 sm:p-6 md:p-8">
           <h2 className="text-xl font-semibold">
             {form.id > 0 ? t("admin.products.edit") : t("admin.products.add")}
           </h2>
@@ -357,7 +357,7 @@ export function AdminProductsPage() {
             )}
 
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <label className="grid min-w-[12rem] flex-1 gap-2">
+              <label className="grid w-full min-w-0 flex-1 gap-2 sm:min-w-[12rem]">
                 <span className="text-sm font-medium">{t("admin.products.category")}</span>
                 <select
                   className="h-11 rounded-xl border border-border/80 bg-transparent px-3 text-base"

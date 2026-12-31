@@ -127,7 +127,7 @@ export function AccountPage() {
         </Alert>
       )}
 
-      <Surface className="rounded-3xl p-6 md:p-9">
+      <Surface className="min-w-0 rounded-3xl p-5 sm:p-6 md:p-9">
         <div className="flex items-center gap-3">
           <UserCircle size={28} weight="bold" />
           <h2 className="text-xl font-semibold">{t("account.profile")}</h2>
@@ -135,7 +135,7 @@ export function AccountPage() {
         <form className="mt-6 space-y-5" onSubmit={onSave}>
           <div>
             <p className="text-sm text-muted">{t("account.username")}</p>
-            <p className="mt-1 font-mono text-lg">{me.email || me.username}</p>
+            <p className="mt-1 break-all font-mono text-lg">{me.email || me.username}</p>
           </div>
           <TextField fullWidth name="displayName" value={displayName} onChange={setDisplayName}>
             <Label>{t("auth.displayName")}</Label>
@@ -153,7 +153,7 @@ export function AccountPage() {
         </form>
       </Surface>
 
-      <Surface className="rounded-3xl p-6 md:p-9">
+      <Surface className="min-w-0 rounded-3xl p-5 sm:p-6 md:p-9">
         <div className="flex items-center gap-3">
           <Wallet size={28} weight="bold" />
           <h2 className="text-xl font-semibold">{t("wallet.title")}</h2>

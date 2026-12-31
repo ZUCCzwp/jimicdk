@@ -122,17 +122,17 @@ export function AppShell() {
   }
 
   return (
-    <div className="flex min-h-[100dvh] flex-col text-foreground">
+    <div className="flex min-h-[100dvh] flex-col overflow-x-clip text-foreground">
       {xmasOn ? <ChristmasSnowfall /> : null}
       <header className="app-header">
         <ChristmasPromoBar />
-        <div className="app-header-inner grid h-20 w-full grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8">
-          <NavLink className="group flex shrink-0 items-center gap-2.5 justify-self-start text-foreground" to="/">
+        <div className="app-header-inner flex h-16 w-full items-center justify-between gap-2 px-3 sm:h-20 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
+          <NavLink className="group flex shrink-0 items-center gap-2 justify-self-start text-foreground sm:gap-2.5" to="/">
             <span className="relative inline-flex shrink-0">
-              <BrandLogo className="size-9 transition-transform group-hover:scale-110" />
+              <BrandLogo className="size-8 transition-transform group-hover:scale-110 sm:size-9" />
               {xmasOn ? <ChristmasSantaHat /> : null}
             </span>
-            <span className="text-lg font-semibold tracking-tight">Viraltok CDK</span>
+            <span className="hidden text-lg font-semibold tracking-tight sm:inline">Viraltok CDK</span>
           </NavLink>
 
           <nav className="hidden items-center justify-center gap-1 lg:flex">
@@ -164,15 +164,15 @@ export function AppShell() {
             <div className="relative lg:hidden" ref={menuRef}>
               <button
                 aria-label={t("nav.menu")}
-                className={navButtonClass(menuOpen)}
+                className={`${navButtonClass(menuOpen)} !px-2.5 sm:!px-4`}
                 type="button"
                 onClick={() => setMenuOpen((open) => !open)}
               >
-                <List size={24} weight="bold" />
+                <List size={22} weight="bold" />
                 <span className="hidden sm:inline">{t("nav.menu")}</span>
               </button>
               {menuOpen && (
-                <Surface className="absolute right-0 top-[calc(100%+0.5rem)] z-30 min-w-52 rounded-2xl p-2">
+                <Surface className="absolute right-0 top-[calc(100%+0.5rem)] z-30 min-w-52 max-w-[calc(100vw-1.5rem)] rounded-2xl p-2">
                   {nav.map((item) => (
                     <NavLink
                       key={item.id}
@@ -198,10 +198,11 @@ export function AppShell() {
 
             <QueueStatusChip />
             <NavLink
-              className={`button relative shrink-0 text-base ${location.pathname === "/cart" ? "button--secondary" : "button--ghost"}`}
+              aria-label={t("nav.cart")}
+              className={`button relative shrink-0 !px-2.5 text-base sm:!px-4 ${location.pathname === "/cart" ? "button--secondary" : "button--ghost"}`}
               to="/cart"
             >
-              <ShoppingCart size={24} weight="bold" />
+              <ShoppingCart size={22} weight="bold" />
               <span className="hidden md:inline">{t("nav.cart")}</span>
               {cartQty > 0 && (
                 <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[color:var(--accent)] px-1 text-[11px] font-bold text-[color:var(--accent-foreground)]">
@@ -211,7 +212,7 @@ export function AppShell() {
             </NavLink>
             <Button
               aria-label={locale === "zh" ? t("lang.toEn") : t("lang.toZh")}
-              className="shrink-0"
+              className="shrink-0 !min-w-10 !px-2 sm:!px-4"
               size="lg"
               variant="ghost"
               onPress={() => setLocale(locale === "zh" ? "en" : "zh")}
@@ -222,21 +223,22 @@ export function AppShell() {
             <Button
               isIconOnly
               aria-label={theme === "dark" ? t("theme.toLight") : t("theme.toDark")}
-              className="shrink-0"
+              className="shrink-0 !min-w-10"
               size="lg"
               variant="ghost"
               onPress={() => setThemeState(theme === "dark" ? "light" : "dark")}
             >
-              {theme === "dark" ? <Sun size={24} weight="bold" /> : <Moon size={24} weight="bold" />}
+              {theme === "dark" ? <Sun size={22} weight="bold" /> : <Moon size={22} weight="bold" />}
             </Button>
             {user ? (
               <div className="relative shrink-0" ref={userMenuRef}>
                 <button
-                  className={navButtonClass(userMenuOpen || location.pathname.startsWith("/account"))}
+                  aria-label={t("nav.account")}
+                  className={`${navButtonClass(userMenuOpen || location.pathname.startsWith("/account"))} !px-2.5 sm:!px-4`}
                   type="button"
                   onClick={() => setUserMenuOpen((open) => !open)}
                 >
-                  <User size={24} weight="bold" />
+                  <User size={22} weight="bold" />
                   <span className="hidden max-w-[10ch] truncate md:inline">
                     {user.display_name || user.username}
                   </span>
@@ -247,7 +249,7 @@ export function AppShell() {
                   />
                 </button>
                 {userMenuOpen && (
-                  <Surface className="absolute right-0 top-[calc(100%+0.5rem)] z-30 min-w-44 rounded-2xl p-2">
+                  <Surface className="absolute right-0 top-[calc(100%+0.5rem)] z-30 min-w-44 max-w-[calc(100vw-1.5rem)] rounded-2xl p-2">
                     <NavLink
                       className={`${navButtonClass(location.pathname.startsWith("/account"))} w-full justify-start`}
                       to="/account"
@@ -272,10 +274,11 @@ export function AppShell() {
               </div>
             ) : (
               <NavLink
-                className={`button shrink-0 text-base ${location.pathname.startsWith("/login") ? "button--secondary" : "button--ghost"}`}
+                aria-label={t("nav.login")}
+                className={`button shrink-0 !px-2.5 text-base sm:!px-4 ${location.pathname.startsWith("/login") ? "button--secondary" : "button--ghost"}`}
                 to="/login"
               >
-                <SignIn size={24} weight="bold" />
+                <SignIn size={22} weight="bold" />
                 <span className="hidden md:inline">{t("nav.login")}</span>
               </NavLink>
             )}
@@ -297,19 +300,19 @@ export function AppShell() {
         className={
           location.pathname === "/login"
             ? "w-full flex-1"
-            : "mx-auto w-full max-w-7xl flex-1 px-5 py-10 sm:px-8 md:py-16"
+            : "mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-8 sm:py-10 md:py-16"
         }
       >
         <AnimatedOutlet />
       </main>
       <footer className={`app-footer ${location.pathname === "/login" ? "mt-0" : "mt-8"}`}>
-        <div className="app-footer-inner relative mx-auto w-full max-w-6xl overflow-hidden px-5 py-14 text-sm sm:px-8">
+        <div className="app-footer-inner relative mx-auto w-full max-w-6xl overflow-hidden px-5 py-10 text-sm sm:px-8 sm:py-14">
           <div className="relative">
             <p aria-hidden="true" className="app-footer-watermark">
               VIRALTOK CDK
             </p>
-            <div className="relative z-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-6">
-            <div className="sm:col-span-2">
+            <div className="relative z-10 grid grid-cols-2 gap-8 sm:gap-10 lg:grid-cols-6">
+            <div className="col-span-2">
               <div className="flex items-center gap-2.5">
                 <BrandLogo className="size-9" />
                 <span className="text-lg font-bold tracking-tight text-foreground">Viraltok CDK</span>

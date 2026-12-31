@@ -97,12 +97,12 @@ export function AdminShell() {
   }
 
   return (
-    <div className="min-h-[100dvh] text-foreground">
+    <div className="min-h-[100dvh] overflow-x-clip text-foreground">
       <header className="app-header">
-        <div className="app-header-inner grid h-20 w-full grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8">
-          <NavLink className="group flex shrink-0 items-center gap-2.5 justify-self-start text-foreground" to="/admin">
-            <BrandLogo className="size-9 transition-transform group-hover:scale-110" />
-            <span className="text-lg font-semibold tracking-tight">{t("admin.brand")}</span>
+        <div className="app-header-inner flex h-16 w-full items-center justify-between gap-2 px-3 sm:h-20 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
+          <NavLink className="group flex shrink-0 items-center gap-2 justify-self-start text-foreground sm:gap-2.5" to="/admin">
+            <BrandLogo className="size-8 transition-transform group-hover:scale-110 sm:size-9" />
+            <span className="truncate text-base font-semibold tracking-tight sm:text-lg">{t("admin.brand")}</span>
           </NavLink>
 
           <nav className="hidden items-center justify-center gap-1 lg:flex">
@@ -123,15 +123,15 @@ export function AdminShell() {
             <div className="relative lg:hidden" ref={menuRef}>
               <button
                 aria-label={t("nav.menu")}
-                className={navButtonClass(menuOpen)}
+                className={`${navButtonClass(menuOpen)} !px-2.5 sm:!px-4`}
                 type="button"
                 onClick={() => setMenuOpen((open) => !open)}
               >
-                <List size={24} weight="bold" />
+                <List size={22} weight="bold" />
                 <span className="hidden sm:inline">{t("nav.menu")}</span>
               </button>
               {menuOpen && (
-                <Surface className="absolute right-0 top-[calc(100%+0.5rem)] z-30 min-w-52 rounded-2xl p-2">
+                <Surface className="absolute right-0 top-[calc(100%+0.5rem)] z-30 min-w-52 max-w-[calc(100vw-1.5rem)] rounded-2xl p-2">
                   {nav.map((item) => (
                     <NavLink
                       key={item.id}
@@ -149,7 +149,7 @@ export function AdminShell() {
 
             <Button
               aria-label={locale === "zh" ? t("lang.toEn") : t("lang.toZh")}
-              className="shrink-0"
+              className="shrink-0 !min-w-10 !px-2 sm:!px-4"
               size="lg"
               variant="ghost"
               onPress={() => setLocale(locale === "zh" ? "en" : "zh")}
@@ -160,21 +160,22 @@ export function AdminShell() {
             <Button
               isIconOnly
               aria-label={theme === "dark" ? t("theme.toLight") : t("theme.toDark")}
-              className="shrink-0"
+              className="shrink-0 !min-w-10"
               size="lg"
               variant="ghost"
               onPress={() => setThemeState(theme === "dark" ? "light" : "dark")}
             >
-              {theme === "dark" ? <Sun size={24} weight="bold" /> : <Moon size={24} weight="bold" />}
+              {theme === "dark" ? <Sun size={22} weight="bold" /> : <Moon size={22} weight="bold" />}
             </Button>
 
             <div className="relative shrink-0" ref={userMenuRef}>
               <button
-                className={navButtonClass(userMenuOpen)}
+                aria-label={session.username}
+                className={`${navButtonClass(userMenuOpen)} !px-2.5 sm:!px-4`}
                 type="button"
                 onClick={() => setUserMenuOpen((open) => !open)}
               >
-                <User size={24} weight="bold" />
+                <User size={22} weight="bold" />
                 <span className="hidden max-w-[10ch] truncate md:inline">{session.username}</span>
                 <CaretDown
                   className={`hidden transition-transform md:inline ${userMenuOpen ? "rotate-180" : ""}`}
@@ -183,7 +184,7 @@ export function AdminShell() {
                 />
               </button>
               {userMenuOpen && (
-                <Surface className="absolute right-0 top-[calc(100%+0.5rem)] z-30 min-w-44 rounded-2xl p-2">
+                <Surface className="absolute right-0 top-[calc(100%+0.5rem)] z-30 min-w-44 max-w-[calc(100vw-1.5rem)] rounded-2xl p-2">
                   <button
                     className={`${navButtonClass(false)} w-full justify-start`}
                     type="button"
@@ -206,7 +207,7 @@ export function AdminShell() {
         onOpenChange={onNoticesOpenChange}
       />
 
-      <main className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 md:py-16">
+      <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-8 sm:py-10 md:py-16">
         <AnimatedOutlet />
       </main>
     </div>

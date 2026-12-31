@@ -11,7 +11,7 @@ import { Alert, Button, Spinner } from "@heroui/react";
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const fieldClass =
-  "w-full rounded-2xl border border-black/10 bg-white py-3.5 pl-12 pr-4 text-foreground shadow-sm outline-none transition placeholder:text-muted focus:border-[color:var(--accent)] focus:ring-2 focus:ring-[color:var(--accent)]/15 dark:border-white/10 dark:bg-white/5";
+  "w-full rounded-2xl border border-black/10 bg-white py-3.5 pl-12 pr-4 text-base text-foreground shadow-sm outline-none transition placeholder:text-muted focus:border-[color:var(--accent)] focus:ring-2 focus:ring-[color:var(--accent)]/15 dark:border-white/10 dark:bg-white/5";
 
 function AuthField({
   label,
@@ -165,7 +165,7 @@ export function LoginPage() {
         features={[t("auth.feat1"), t("auth.feat2"), t("auth.feat3"), t("auth.feat4")]}
       />
 
-      <div className="flex w-full items-center justify-center bg-black/[0.02] p-6 dark:bg-transparent md:p-10 lg:w-1/2">
+      <div className="flex w-full items-center justify-center bg-black/[0.02] p-4 dark:bg-transparent sm:p-6 md:p-10 lg:w-1/2">
         <div className="w-full max-w-md py-6">
           <AuthBrandHeader tagline={t("auth.brandTag")} />
           <div className="mb-8 text-center">
@@ -224,7 +224,7 @@ export function LoginPage() {
                     />
                   </div>
                   <button
-                    className="min-w-[7.5rem] rounded-2xl border border-[color:var(--accent)]/25 bg-white px-3 text-xs font-bold text-[color:var(--accent)] transition active:scale-95 disabled:cursor-not-allowed disabled:border-black/10 disabled:text-muted dark:bg-white/5"
+                    className="min-w-[6.5rem] shrink-0 rounded-2xl border border-[color:var(--accent)]/25 bg-white px-3 text-xs font-bold text-[color:var(--accent)] transition active:scale-95 disabled:cursor-not-allowed disabled:border-black/10 disabled:text-muted sm:min-w-[7.5rem] dark:bg-white/5"
                     disabled={!emailRe.test(email.trim()) || cooldown > 0 || sending}
                     type="button"
                     onClick={onSendCode}

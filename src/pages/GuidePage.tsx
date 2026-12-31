@@ -98,8 +98,8 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <Surface className="rounded-3xl p-6 md:p-9">
-      <div className="flex items-start gap-4">
+    <Surface className="min-w-0 rounded-3xl p-5 sm:p-6 md:p-9">
+      <div className="flex items-start gap-3 sm:gap-4">
         {n != null ? (
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-accent-foreground">
             {n}

@@ -76,7 +76,7 @@ export function AdminPasswordPage() {
         </Alert>
       )}
 
-      <Surface className="max-w-xl rounded-3xl p-6 md:p-9">
+      <Surface className="max-w-xl min-w-0 rounded-3xl p-5 sm:p-6 md:p-9">
         <form className="grid gap-5" onSubmit={onSubmit}>
           <TextField fullWidth name="current-password" value={currentPassword} onChange={setCurrentPassword}>
             <Label>当前密码</Label>

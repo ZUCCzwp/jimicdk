@@ -209,8 +209,8 @@ export function AdminReductionCodePage() {
         </Alert>
       )}
 
-      <Surface className="rounded-3xl p-6 md:p-9">
-        <div className="mb-6 flex items-center justify-between gap-4">
+      <Surface className="min-w-0 rounded-3xl p-5 sm:p-6 md:p-9">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">{editingId !== null ? "编辑立减码" : "新增立减码"}</h2>
           {editingId !== null ? (
             <Button size="sm" variant="ghost" onPress={resetForm} isDisabled={busy === "save"}>
@@ -221,7 +221,7 @@ export function AdminReductionCodePage() {
 
         <div className="grid gap-6">
           <Card className="p-4" variant="secondary">
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-medium text-muted">状态</p>
                 <p className="mt-1 text-sm">{enabled ? "已启用" : "已禁用"}</p>
@@ -249,7 +249,7 @@ export function AdminReductionCodePage() {
           </div>
 
           <Card className="p-4" variant="secondary">
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-medium text-muted">有效期</p>
                 <p className="mt-1 text-sm">{infinite ? "无限期" : "有截止时间"}</p>
@@ -300,8 +300,8 @@ export function AdminReductionCodePage() {
         </div>
       </Surface>
 
-      <Surface className="rounded-3xl p-6 md:p-9">
-        <div className="mb-6 flex items-center justify-between gap-4">
+      <Surface className="min-w-0 rounded-3xl p-5 sm:p-6 md:p-9">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">已配置的立减码（{items.length}）</h2>
           <Button size="sm" variant="ghost" onPress={() => void reload()} isDisabled={busy === "load"}>
             刷新

@@ -125,11 +125,11 @@ export function LookupPage() {
         </Alert>
       )}
 
-      <Surface className="rounded-3xl p-6 md:p-9">
+      <Surface className="min-w-0 rounded-3xl p-5 sm:p-6 md:p-9">
         <div className="grid gap-4 md:grid-cols-3">
           <TextField fullWidth name="orderNo" value={lookupNo} onChange={setLookupNo}>
             <Label>{t("shop.queryOrderNo")}</Label>
-            <Input variant="secondary" />
+            <Input autoCapitalize="none" autoCorrect="off" variant="secondary" />
           </TextField>
           <TextField fullWidth name="lookupEmail" value={lookupEmail} onChange={setLookupEmail}>
             <Label>{t("shop.queryEmail")}</Label>
@@ -137,10 +137,10 @@ export function LookupPage() {
           </TextField>
           <TextField fullWidth name="claim" value={lookupClaim} onChange={setLookupClaim}>
             <Label>{t("shop.queryClaim")}</Label>
-            <Input variant="secondary" />
+            <Input autoCapitalize="none" autoCorrect="off" variant="secondary" />
           </TextField>
         </div>
-        <Button className="mt-5" isPending={busy} size="lg" onPress={() => void onQuery()}>
+        <Button className="mt-5 w-full sm:w-auto" isPending={busy} size="lg" onPress={() => void onQuery()}>
           {({ isPending }) => (
             <>
               {isPending ? <Spinner color="current" size="sm" /> : <MagnifyingGlass size={18} weight="bold" />}
@@ -150,7 +150,7 @@ export function LookupPage() {
         </Button>
         {lookedUp && (
           <div className="mt-5 rounded-2xl border border-border/80 px-4 py-3">
-            <p className="font-mono text-sm">{lookedUp.order_no}</p>
+            <p className="break-all font-mono text-sm">{lookedUp.order_no}</p>
             <p className="mt-1 text-sm text-muted">
               {lookedUp.status === "paid" ? t("shop.status.paid") : t("shop.status.pending")} · {usd(lookedUp.amount_cents)}
             </p>
@@ -172,7 +172,7 @@ export function LookupPage() {
         )}
       </Surface>
 
-      <Surface className="rounded-3xl p-6 md:p-9">
+      <Surface className="min-w-0 rounded-3xl p-5 sm:p-6 md:p-9">
         <div className="flex items-center gap-3">
           <Storefront size={28} weight="bold" />
           <h2 className="text-xl font-semibold">{t("shop.purchases")}</h2>
@@ -280,8 +280,8 @@ function PurchaseRow({
         </p>
         {paid && codes.length > 0 && <p className="mt-2 break-all font-mono text-sm">{codes.join("  ")}</p>}
       </div>
-      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 sm:gap-3">
-        <div className="text-right">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 sm:justify-end sm:gap-3">
+        <div className="sm:text-right">
           <p className="font-medium">{amount}</p>
           <p className="mt-1 text-xs text-muted">{paid ? t("shop.status.paid") : t("shop.status.pending")}</p>
         </div>

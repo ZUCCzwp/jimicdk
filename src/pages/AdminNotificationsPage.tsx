@@ -84,7 +84,7 @@ export function AdminNotificationsPage() {
         </Alert>
       )}
 
-      <Surface className="mt-10 rounded-3xl p-6 md:p-9">
+      <Surface className="mt-10 min-w-0 rounded-3xl p-5 sm:p-6 md:p-9">
         {busy === "load" ? (
           <div className="grid place-items-center py-10">
             <Spinner size="lg" />
@@ -92,7 +92,7 @@ export function AdminNotificationsPage() {
         ) : (
           <div className="grid gap-6">
             <Card className="p-4" variant="secondary">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-medium text-muted">{t("admin.notifications.enabledLabel")}</p>
                   <p className="mt-1 text-sm">{enabled ? t("admin.notifications.enabledYes") : t("admin.notifications.enabledNo")}</p>
@@ -111,7 +111,7 @@ export function AdminNotificationsPage() {
             <TextField fullWidth name="notification-content" value={content} onChange={setContent}>
               <Label>{t("admin.notifications.contentLabel")}</Label>
               <TextArea
-                className="min-h-32 font-mono text-sm"
+                className="min-h-32 w-full font-mono text-base sm:text-sm"
                 rows={6}
                 spellCheck={false}
                 variant="secondary"

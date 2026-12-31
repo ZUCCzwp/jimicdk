@@ -8,12 +8,12 @@ export function RedeemStepper({ step }: { step: 1 | 2 | 3 }) {
   const { t } = useI18n();
 
   return (
-    <ol className="grid grid-cols-3 gap-3 rounded-3xl border border-border/80 bg-background px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
+    <ol className="grid grid-cols-3 gap-2 rounded-3xl border border-border/80 bg-background px-3 py-3.5 sm:gap-4 sm:px-6 sm:py-5">
       {STEP_IDS.map((id, index) => {
         const done = step > id;
         const current = step === id;
         return (
-          <li key={id} className="flex min-w-0 items-center gap-3">
+          <li key={id} className="flex min-w-0 flex-col items-center gap-1.5 text-center sm:flex-row sm:gap-3 sm:text-left">
             {index > 0 && (
               <span
                 aria-hidden
@@ -21,7 +21,7 @@ export function RedeemStepper({ step }: { step: 1 | 2 | 3 }) {
               />
             )}
             <span
-              className={`flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
+              className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold sm:size-9 ${
                 current
                   ? "bg-accent text-accent-foreground"
                   : done
@@ -32,7 +32,7 @@ export function RedeemStepper({ step }: { step: 1 | 2 | 3 }) {
               {done ? <Check size={16} weight="bold" /> : id}
             </span>
             <span
-              className={`truncate text-sm sm:text-base ${current ? "font-medium" : "text-muted"}`}
+              className={`text-xs leading-tight sm:truncate sm:text-base ${current ? "font-medium" : "text-muted"}`}
             >
               {t(STEP_KEYS[index])}
             </span>

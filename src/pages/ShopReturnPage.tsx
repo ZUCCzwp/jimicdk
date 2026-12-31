@@ -146,7 +146,7 @@ export function ShopReturnPage() {
   }
 
   return (
-    <Surface className="mx-auto w-full max-w-lg rounded-3xl p-8 text-center md:p-10">
+    <Surface className="mx-auto w-full max-w-lg rounded-3xl p-5 text-center sm:p-8 md:p-10">
       {state === "processing" && (
         <>
           <SpinnerGap className="mx-auto animate-spin text-accent" size={48} weight="bold" />
@@ -161,9 +161,9 @@ export function ShopReturnPage() {
           <h1 className="mt-6 text-2xl font-semibold">{t("shop.return.successTitle")}</h1>
           <p className="mt-2 text-sm text-muted">{t("shop.return.successDesc")}</p>
           <p className="mt-3 text-sm text-muted">{t("shop.return.saveHint")}</p>
-          <p className="mt-4 font-mono text-sm text-muted">{order.order_no}</p>
+          <p className="mt-4 break-all font-mono text-sm text-muted">{order.order_no}</p>
           {order.claim ? (
-            <p className="mt-2 text-sm text-muted">
+            <p className="mt-2 break-all text-sm text-muted">
               {t("shop.claim")}：<span className="font-mono text-foreground">{order.claim}</span>
             </p>
           ) : null}

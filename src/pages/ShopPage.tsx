@@ -117,7 +117,7 @@ export function ShopPage() {
                   ) : (
                     <div className="shop-product-card__cover-placeholder h-40 w-full" />
                   )}
-                  <div className="flex flex-1 flex-col p-6 md:p-8">
+                  <div className="flex flex-1 flex-col p-5 sm:p-6 md:p-8">
                     <p className="text-sm font-medium text-muted">{planLabel(product.plan_type)}</p>
                     {product.tags?.length ? (
                       <div className="mt-2 flex flex-wrap gap-1.5">

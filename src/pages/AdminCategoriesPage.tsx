@@ -171,8 +171,8 @@ export function AdminCategoriesPage() {
       )}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <Surface className="rounded-3xl p-6 md:p-8">
-          <div className="flex items-center justify-between gap-3">
+        <Surface className="min-w-0 rounded-3xl p-5 sm:p-6 md:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <FolderOpen size={28} weight="bold" />
               <h2 className="text-xl font-semibold">{t("admin.categories.title")}</h2>
@@ -212,7 +212,7 @@ export function AdminCategoriesPage() {
           )}
         </Surface>
 
-        <Surface className="rounded-3xl p-6 md:p-8">
+        <Surface className="min-w-0 rounded-3xl p-5 sm:p-6 md:p-8">
           <h2 className="text-xl font-semibold">
             {form.id > 0 ? t("admin.categories.edit") : t("admin.categories.add")}
           </h2>

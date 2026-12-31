@@ -85,7 +85,7 @@ export function AdminTasksPage() {
         </Alert>
       )}
 
-      <Surface className="mt-10 rounded-3xl p-6 md:p-9">
+      <Surface className="mt-10 min-w-0 rounded-3xl p-5 sm:p-6 md:p-9">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <ListChecks size={22} weight="bold" />
@@ -127,7 +127,9 @@ export function AdminTasksPage() {
         <TextField className="mt-4" fullWidth name="task-q" value={query} onChange={setQuery}>
           <Label>{t("admin.taskSearch")}</Label>
           <TextArea
-            className="min-h-24 font-mono text-sm"
+            autoCapitalize="none"
+            autoCorrect="off"
+            className="min-h-24 w-full font-mono text-base sm:text-sm"
             placeholder={t("admin.taskSearchPlaceholder")}
             rows={3}
             spellCheck={false}

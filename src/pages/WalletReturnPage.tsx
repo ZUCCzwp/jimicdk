@@ -52,7 +52,7 @@ export function WalletReturnPage() {
   }, [orderNo, sessionId, t, te, user, session, applyAuth, refresh]);
 
   return (
-    <Surface className="mx-auto w-full max-w-lg rounded-3xl p-8 text-center md:p-10">
+    <Surface className="mx-auto w-full max-w-lg rounded-3xl p-5 text-center sm:p-8 md:p-10">
       {state === "processing" && (
         <>
           <SpinnerGap className="mx-auto animate-spin text-accent" size={48} weight="bold" />
@@ -74,7 +74,7 @@ export function WalletReturnPage() {
               ${(balanceCents / 100).toFixed(2)}
             </p>
           ) : null}
-          <p className="mt-2 font-mono text-sm text-muted">{orderNo}</p>
+          <p className="mt-2 break-all font-mono text-sm text-muted">{orderNo}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <Link className="button" to="/account">
               {t("wallet.return.back")}

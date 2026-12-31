@@ -129,8 +129,8 @@ export function SiteNotices({
         if (e.target === e.currentTarget) dismiss();
       }}
     >
-      <div className="site-notice-modal w-full max-w-md overflow-hidden rounded-2xl bg-[color:var(--surface)] text-foreground shadow-2xl">
-        <div className="flex items-center justify-between gap-3 border-b border-border/70 px-4 py-3">
+      <div className="site-notice-modal flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-[color:var(--surface)] text-foreground shadow-2xl">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border/70 px-4 py-3">
           <h2 id={titleId} className="text-base font-semibold tracking-tight">
             {t("siteNotices.title")}
           </h2>
@@ -144,7 +144,7 @@ export function SiteNotices({
           </button>
         </div>
 
-        <div className="grid gap-3 px-4 py-4">
+        <div className="grid gap-3 overflow-y-auto px-4 py-4">
           {items.length === 0 ? (
             <p className="text-sm text-muted">{t("siteNotices.empty")}</p>
           ) : (
@@ -162,7 +162,7 @@ export function SiteNotices({
           )}
         </div>
 
-        <div className="border-t border-border/70 px-4 py-3">
+        <div className="shrink-0 border-t border-border/70 px-4 py-3">
           <Button className="w-full" size="lg" onPress={dismiss}>
             {t("siteNotices.ack")}
           </Button>

@@ -188,16 +188,16 @@ export function OrderReceiptModal({ data, open, onClose, onFinalized }: Props) {
     >
       <div
         ref={panelRef}
-        className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white text-black shadow-2xl"
+        className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white text-black shadow-2xl"
       >
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3 sm:px-5">
-          <h2 id={titleId} className="text-base font-semibold text-neutral-900">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-neutral-200 px-3 py-3 sm:gap-3 sm:px-5">
+          <h2 id={titleId} className="truncate text-base font-semibold text-neutral-900">
             {RECEIPT_EN.title}
           </h2>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Button size="sm" variant="secondary" onPress={onPrint}>
               <Printer size={16} weight="bold" />
-              Print
+              <span className="hidden sm:inline">Print</span>
             </Button>
             <Button isDisabled={locked || busy} isPending={busy} size="sm" onPress={() => void onDownload()}>
               <DownloadSimple size={16} weight="bold" />
@@ -205,7 +205,7 @@ export function OrderReceiptModal({ data, open, onClose, onFinalized }: Props) {
             </Button>
             <button
               aria-label={t("receipt.close")}
-              className="ml-1 rounded-lg p-2 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+              className="ml-0.5 rounded-lg p-2 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 sm:ml-1"
               type="button"
               onClick={onClose}
             >
@@ -237,8 +237,8 @@ export function OrderReceiptModal({ data, open, onClose, onFinalized }: Props) {
           </div>
         </div>
 
-        <div className="overflow-auto bg-neutral-100 p-3 sm:p-6">
-          <div ref={printRef} className="mx-auto max-w-[720px] bg-white px-6 py-8 sm:px-10 sm:py-10">
+        <div className="overflow-auto bg-neutral-100 p-2 sm:p-6">
+          <div ref={printRef} className="mx-auto max-w-[720px] bg-white px-4 py-6 sm:px-10 sm:py-10">
             <ReceiptDocument data={receipt} />
           </div>
         </div>
@@ -250,11 +250,11 @@ export function OrderReceiptModal({ data, open, onClose, onFinalized }: Props) {
 function ReceiptDocument({ data }: { data: ReceiptData }) {
   return (
     <>
-      <div className="bar -mx-6 mb-6 h-1.5 bg-black sm:-mx-10" />
-      <div className="head flex items-start justify-between gap-6">
-        <div>
+      <div className="bar -mx-4 mb-6 h-1.5 bg-black sm:-mx-10" />
+      <div className="head flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+        <div className="min-w-0">
           <h1 className="title m-0 text-3xl font-bold tracking-tight sm:text-4xl">{RECEIPT_EN.title}</h1>
-          <p className="meta mt-3 text-sm leading-relaxed text-neutral-800">
+          <p className="meta mt-3 break-all text-sm leading-relaxed text-neutral-800">
             <span className="block">
               {RECEIPT_EN.number} {data.receiptNo}
             </span>
@@ -263,7 +263,7 @@ function ReceiptDocument({ data }: { data: ReceiptData }) {
             </span>
           </p>
         </div>
-        <p className="brand m-0 text-2xl font-bold tracking-tight sm:text-3xl">{COMPANY.brand}</p>
+        <p className="brand m-0 shrink-0 text-2xl font-bold tracking-tight sm:text-3xl">{COMPANY.brand}</p>
       </div>
 
       <div className="parties mt-8 grid gap-6 text-sm leading-relaxed sm:grid-cols-2">
@@ -289,7 +289,8 @@ function ReceiptDocument({ data }: { data: ReceiptData }) {
         {formatMoneyWithCode(data.amountCents, data.currency)} {RECEIPT_EN.paidOn} {data.datePaid}
       </p>
 
-      <table className="mt-6 w-full border-collapse text-sm">
+      <div className="mt-6 overflow-x-auto">
+        <table className="w-full min-w-[500px] border-collapse text-sm">
         <thead>
           <tr>
             <th className="border-t border-b border-neutral-300 py-2.5 pr-2 text-left font-semibold">{RECEIPT_EN.date}</th>
@@ -323,8 +324,9 @@ function ReceiptDocument({ data }: { data: ReceiptData }) {
           ))}
         </tbody>
       </table>
+      </div>
 
-      <div className="totals ml-auto mt-5 w-56 text-sm">
+      <div className="totals ml-auto mt-5 w-full max-w-[15rem] text-sm sm:w-56">
         <div className="flex justify-between py-1">
           <span>{RECEIPT_EN.subtotal}</span>
           <span>{formatMoney(data.amountCents, data.currency)}</span>
@@ -339,7 +341,7 @@ function ReceiptDocument({ data }: { data: ReceiptData }) {
         </div>
       </div>
 
-      <div className="foot mt-12 flex justify-between border-t border-neutral-200 pt-3 text-xs text-neutral-600">
+      <div className="foot mt-10 flex flex-col gap-1 border-t border-neutral-200 pt-3 text-xs text-neutral-600 sm:mt-12 sm:flex-row sm:justify-between">
         <span>
           {data.receiptNo} · {formatMoney(data.amountCents, data.currency)}
         </span>

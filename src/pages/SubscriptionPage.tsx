@@ -50,9 +50,9 @@ export function SubscriptionPage() {
         <CredentialNotice />
         <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
         <SessionGuide showRecharge={false} />
-        <Surface className="flex flex-col gap-6 rounded-3xl p-6 md:p-9">
+        <Surface className="flex min-w-0 flex-col gap-6 rounded-3xl p-5 sm:p-6 md:p-9">
           <form
-            className="space-y-6"
+            className="min-w-0 space-y-6"
             onSubmit={(e) => {
               e.preventDefault();
               void onCheck();
@@ -61,7 +61,9 @@ export function SubscriptionPage() {
             <TextField fullWidth name="token" value={token} onChange={setToken}>
               <Label>{t("sub.label")}</Label>
               <TextArea
-                className="min-h-44 font-mono text-sm"
+                autoCapitalize="none"
+                autoCorrect="off"
+                className="min-h-40 w-full font-mono text-base sm:min-h-44 sm:text-sm"
                 placeholder={t("sub.placeholder")}
                 rows={6}
                 spellCheck={false}

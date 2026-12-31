@@ -169,9 +169,9 @@ export function OrdersPage() {
 
       <NewbieTip className="mt-6" page="orders" />
 
-      <Surface className="mt-10 flex flex-col gap-6 rounded-3xl p-6 md:p-9">
+      <Surface className="mt-10 flex min-w-0 flex-col gap-6 rounded-3xl p-5 sm:p-6 md:p-9">
         <form
-          className="space-y-5"
+          className="min-w-0 space-y-5"
           onSubmit={(e) => {
             e.preventDefault();
             onLookup();
@@ -180,7 +180,9 @@ export function OrdersPage() {
           <TextField fullWidth name="codes" value={draft} onChange={setDraft}>
             <Label>{t("orders.batchLabel")}</Label>
             <TextArea
-              className="min-h-36 font-mono text-sm"
+              autoCapitalize="none"
+              autoCorrect="off"
+              className="min-h-32 w-full font-mono text-base sm:min-h-36 sm:text-sm"
               placeholder={t("orders.batchPlaceholder")}
               rows={5}
               spellCheck={false}
@@ -257,7 +259,7 @@ export function OrdersPage() {
           </div>
         </div>
       ) : (
-        <Surface className="mt-6 rounded-3xl p-5 md:p-7">
+        <Surface className="mt-6 min-w-0 rounded-3xl p-4 sm:p-5 md:p-7">
           <p className="text-sm text-muted">
             {t("orders.batchFound", { found, total: codes.length })}
             {truncated ? ` ${t("orders.batchTruncated")}` : ""}
@@ -278,7 +280,7 @@ export function OrdersPage() {
                 <li key={cdkCode} data-cdk={cdkCode}>
                   <div
                     className={[
-                      "order-card rounded-2xl px-5 py-4",
+                      "order-card rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4",
                       live ? "order-card--live" : "",
                       hot ? "order-card--hot" : "",
                       focused ? "order-card--focus" : "",

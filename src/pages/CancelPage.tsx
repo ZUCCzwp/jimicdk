@@ -81,13 +81,13 @@ export function CancelPage() {
 
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] lg:gap-12">
-      <section>
+      <section className="min-w-0">
         <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">{t("cancel.title")}</h1>
         <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-muted md:text-lg">
           {t("cancel.lead")}
         </p>
 
-        <Surface className="mt-10 flex flex-col gap-6 rounded-3xl p-6 md:p-9">
+        <Surface className="mt-10 flex min-w-0 flex-col gap-6 rounded-3xl p-5 sm:p-6 md:p-9">
           <Alert status="accent">
             <Alert.Indicator />
             <Alert.Content>
@@ -117,7 +117,9 @@ export function CancelPage() {
               <Label>{t("cancel.label")}</Label>
               <Input
                 required
+                autoCapitalize="none"
                 autoComplete="off"
+                autoCorrect="off"
                 className="min-h-12 font-mono text-base"
                 placeholder={t("cancel.placeholder")}
                 variant="secondary"

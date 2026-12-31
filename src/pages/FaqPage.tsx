@@ -26,9 +26,9 @@ export function FaqPage() {
 
       <div className="mt-10 space-y-3">
         {ITEMS.map((id) => (
-          <Surface key={id} className="rounded-3xl px-6 py-1 md:px-8">
+          <Surface key={id} className="rounded-3xl px-4 py-1 sm:px-6 md:px-8">
             <details className="group py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium tracking-tight">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-medium tracking-tight sm:gap-4 sm:text-lg">
                 <span>{t(`faq.${id}.q` as MsgKey)}</span>
                 <CaretDown
                   className="shrink-0 text-muted transition-transform duration-300 group-open:rotate-180"

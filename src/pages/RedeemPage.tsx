@@ -390,7 +390,7 @@ export function RedeemPage() {
             <aside className="order-2 lg:sticky lg:top-28 lg:order-1">
               <RedeemFaq />
             </aside>
-            <Surface className="order-1 flex flex-col gap-6 rounded-3xl p-6 md:p-9 lg:order-2">
+            <Surface className="order-1 flex min-w-0 flex-col gap-6 rounded-3xl p-5 sm:p-6 md:p-9 lg:order-2">
             {step === 1 && (
               <form
                 className="space-y-7"
@@ -412,7 +412,9 @@ export function RedeemPage() {
                 >
                   <Label>{t("verify.label")}</Label>
                   <Input
+                    autoCapitalize="none"
                     autoComplete="off"
+                    autoCorrect="off"
                     className="min-h-12 font-mono text-base"
                     placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
                     variant="secondary"

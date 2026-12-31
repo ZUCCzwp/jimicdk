@@ -211,7 +211,7 @@ export function AdminPoolPage() {
       )}
 
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-2">
-        <Surface className="flex flex-col gap-6 rounded-3xl p-6 md:p-9">
+        <Surface className="flex min-w-0 flex-col gap-6 rounded-3xl p-5 sm:p-6 md:p-9">
           <div className="flex items-center gap-2">
             <TrayArrowDown size={22} weight="bold" />
             <h2 className="text-xl font-semibold">{t("admin.importTitle")}</h2>
@@ -221,7 +221,9 @@ export function AdminPoolPage() {
           <TextField fullWidth name="import" value={importRaw} onChange={setImportRaw}>
             <Label>{t("admin.importLabel")}</Label>
             <TextArea
-              className="min-h-40 font-mono text-sm"
+              autoCapitalize="none"
+              autoCorrect="off"
+              className="min-h-36 w-full font-mono text-base sm:min-h-40 sm:text-sm"
               placeholder={t("admin.importPlaceholder")}
               rows={6}
               spellCheck={false}
@@ -248,7 +250,7 @@ export function AdminPoolPage() {
           </Button>
         </Surface>
 
-        <Surface className="flex flex-col gap-6 rounded-3xl p-6 md:p-9">
+        <Surface className="flex min-w-0 flex-col gap-6 rounded-3xl p-5 sm:p-6 md:p-9">
           <div className="flex items-center gap-2">
             <Shuffle size={22} weight="bold" />
             <h2 className="text-xl font-semibold">{t("admin.allocateTitle")}</h2>
@@ -295,7 +297,7 @@ export function AdminPoolPage() {
         </Surface>
       </div>
 
-      <Surface className="mt-8 rounded-3xl p-6 md:p-9">
+      <Surface className="mt-8 min-w-0 rounded-3xl p-5 sm:p-6 md:p-9">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Stack size={22} weight="bold" />
