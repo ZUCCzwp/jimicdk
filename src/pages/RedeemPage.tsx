@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import type { DragEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowsClockwise, CopySimple } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, ArrowsClockwise, CopySimple, FileText, UploadSimple } from "@phosphor-icons/react";
 import { api } from "@/api/client";
 import { ApiError, planLabel } from "@/api/types";
 import type { RefreshCdkResp, VerifyCdkResp } from "@/api/types";
@@ -30,6 +31,8 @@ import {
 
 type Step = 1 | 2 | 3;
 
+const MAX_SESSION_FILE_BYTES = 1024 * 1024;
+
 export function RedeemPage() {
   const navigate = useNavigate();
   const { track } = useOrders();
@@ -37,12 +40,17 @@ export function RedeemPage() {
   const [step, setStep] = useState<Step>(1);
   const [cdk, setCdk] = useState("");
   const [session, setSession] = useState("");
+  const [importedFile, setImportedFile] = useState<string | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
+  const [draggingFile, setDraggingFile] = useState(false);
   const [verify, setVerify] = useState<VerifyCdkResp | null>(null);
   const [busy, setBusy] = useState<"verify" | "create" | "refresh" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [refreshed, setRefreshed] = useState<RefreshCdkResp | null>(null);
   const [copied, setCopied] = useState(false);
+  const sessionFileInputRef = useRef<HTMLInputElement>(null);
+  const dragDepthRef = useRef(0);
 
   const issue = useMemo(() => (session.trim() ? sessionIssue(session) : null), [session]);
   const sessionError = issue ? t(issue.key, issue.vars) : null;
@@ -81,6 +89,74 @@ export function RedeemPage() {
     }
     setError(null);
     setStep(3);
+  }
+
+  async function importSessionFile(file: File) {
+    setFileError(null);
+    setError(null);
+    if (file.size > MAX_SESSION_FILE_BYTES) {
+      setImportedFile(null);
+      setFileError(t("session.fileTooLarge"));
+      return;
+    }
+    try {
+      const raw = await file.text();
+      if (raw.includes("\0")) {
+        setImportedFile(null);
+        setFileError(t("session.fileBinary"));
+        return;
+      }
+      const content = raw.replace(/^\uFEFF/, "");
+      if (!content.trim()) {
+        setImportedFile(null);
+        setFileError(t("session.fileEmpty"));
+        return;
+      }
+      setSession(content);
+      setImportedFile(file.name);
+    } catch {
+      setImportedFile(null);
+      setFileError(t("session.fileReadFailed"));
+    } finally {
+      if (sessionFileInputRef.current) {
+        sessionFileInputRef.current.value = "";
+      }
+    }
+  }
+
+  function hasDraggedFiles(e: DragEvent<HTMLElement>) {
+    return Array.from(e.dataTransfer.types).includes("Files");
+  }
+
+  function onSessionDragEnter(e: DragEvent<HTMLElement>) {
+    if (!hasDraggedFiles(e)) return;
+    e.preventDefault();
+    dragDepthRef.current += 1;
+    setDraggingFile(true);
+  }
+
+  function onSessionDragOver(e: DragEvent<HTMLElement>) {
+    if (!hasDraggedFiles(e)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
+  }
+
+  function onSessionDragLeave(e: DragEvent<HTMLElement>) {
+    if (!hasDraggedFiles(e)) return;
+    e.preventDefault();
+    dragDepthRef.current = Math.max(0, dragDepthRef.current - 1);
+    if (dragDepthRef.current === 0) {
+      setDraggingFile(false);
+    }
+  }
+
+  function onSessionDrop(e: DragEvent<HTMLElement>) {
+    if (!hasDraggedFiles(e)) return;
+    e.preventDefault();
+    dragDepthRef.current = 0;
+    setDraggingFile(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) void importSessionFile(file);
   }
 
   async function onCreate() {
@@ -193,35 +269,88 @@ export function RedeemPage() {
                   <h2 className="text-2xl font-semibold tracking-tight">{t("session.title")}</h2>
                   <p className="mt-2 text-base text-muted">{t("session.lead")}</p>
                 </div>
-                <TextField
-                  fullWidth
-                  isInvalid={Boolean(sessionError)}
-                  name="session"
-                  value={session}
-                  onChange={(v) => {
-                    setSession(v);
-                    setError(null);
-                  }}
+                <div
+                  className="space-y-3"
+                  onDragEnter={onSessionDragEnter}
+                  onDragLeave={onSessionDragLeave}
+                  onDragOver={onSessionDragOver}
+                  onDrop={onSessionDrop}
                 >
-                  <Label>{t("session.label")}</Label>
-                  <TextArea
-                    className="min-h-52 font-mono text-sm"
-                    placeholder='{"accessToken":"...","sessionToken":"...","user":{"email":"you@example.com"}}'
-                    rows={8}
-                    spellCheck={false}
-                    variant="secondary"
+                  <input
+                    ref={sessionFileInputRef}
+                    accept=".json,.txt,application/json,text/plain"
+                    className="hidden"
+                    type="file"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) void importSessionFile(file);
+                    }}
                   />
-                  {sessionError ? (
-                    <FieldError>{sessionError}</FieldError>
-                  ) : email ? (
-                    <Description>{t("session.account", { email })}</Description>
-                  ) : (
-                    <Description>
-                      {region ? `${t("verify.country", { name: region })} ` : ""}
-                      {t("session.hint")}
-                    </Description>
+                  <TextField
+                    fullWidth
+                    isInvalid={Boolean(sessionError || fileError)}
+                    name="session"
+                    value={session}
+                    onChange={(v) => {
+                      setSession(v);
+                      setImportedFile(null);
+                      setFileError(null);
+                      setError(null);
+                    }}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Label>{t("session.label")}</Label>
+                      <Button
+                        size="sm"
+                        type="button"
+                        variant="secondary"
+                        onPress={() => sessionFileInputRef.current?.click()}
+                      >
+                        <UploadSimple size={15} weight="bold" />
+                        {t("session.importFile")}
+                      </Button>
+                    </div>
+                    <div
+                      className={`relative rounded-2xl transition ${
+                        draggingFile ? "ring-2 ring-accent ring-offset-2 ring-offset-surface" : ""
+                      }`}
+                    >
+                      <TextArea
+                        className="min-h-52 font-mono text-sm"
+                        placeholder='{"accessToken":"...","sessionToken":"...","user":{"email":"you@example.com"}}'
+                        rows={8}
+                        spellCheck={false}
+                        variant="secondary"
+                      />
+                      {draggingFile && (
+                        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-2xl bg-surface/85 backdrop-blur-[2px]">
+                          <span className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-foreground">
+                            <UploadSimple size={16} weight="bold" />
+                            {t("session.dropHint")}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                    {fileError ? (
+                      <FieldError>{fileError}</FieldError>
+                    ) : sessionError ? (
+                      <FieldError>{sessionError}</FieldError>
+                    ) : email ? (
+                      <Description>{t("session.account", { email })}</Description>
+                    ) : (
+                      <Description>
+                        {region ? `${t("verify.country", { name: region })} ` : ""}
+                        {t("session.hint")}
+                      </Description>
+                    )}
+                  </TextField>
+                  {importedFile && !fileError && (
+                    <p className="inline-flex max-w-full items-center gap-1.5 text-sm text-muted">
+                      <FileText className="shrink-0" size={16} />
+                      <span className="truncate">{t("session.imported", { name: importedFile })}</span>
+                    </p>
                   )}
-                </TextField>
+                </div>
                 {error && <FormError title={t("cannotContinue")} message={error} />}
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Button
