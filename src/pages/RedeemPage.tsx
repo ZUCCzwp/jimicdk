@@ -257,9 +257,9 @@ export function RedeemPage() {
             <CredentialNotice />
             <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
             <SessionGuide />
-            <Surface className="flex flex-col gap-6 rounded-3xl p-6 md:p-9">
+            <Surface className="flex min-w-0 flex-col gap-6 rounded-3xl p-5 sm:p-6 md:p-9">
               <form
-                className="space-y-7"
+                className="min-w-0 space-y-6 sm:space-y-7"
                 onSubmit={(e) => {
                   e.preventDefault();
                   onSessionNext();
@@ -270,7 +270,7 @@ export function RedeemPage() {
                   <p className="mt-2 text-base text-muted">{t("session.lead")}</p>
                 </div>
                 <div
-                  className="space-y-3"
+                  className="min-w-0 space-y-3"
                   onDragEnter={onSessionDragEnter}
                   onDragLeave={onSessionDragLeave}
                   onDragOver={onSessionDragOver}
@@ -278,7 +278,7 @@ export function RedeemPage() {
                 >
                   <input
                     ref={sessionFileInputRef}
-                    accept=".json,.txt,application/json,text/plain"
+                    aria-label={t("session.importFile")}
                     className="hidden"
                     type="file"
                     onChange={(e) => {
@@ -298,33 +298,36 @@ export function RedeemPage() {
                       setError(null);
                     }}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                       <Label>{t("session.label")}</Label>
                       <Button
+                        className="min-h-10 shrink-0 px-3.5 sm:min-h-8 sm:px-3"
                         size="sm"
                         type="button"
                         variant="secondary"
                         onPress={() => sessionFileInputRef.current?.click()}
                       >
-                        <UploadSimple size={15} weight="bold" />
+                        <UploadSimple size={16} weight="bold" />
                         {t("session.importFile")}
                       </Button>
                     </div>
                     <div
-                      className={`relative rounded-2xl transition ${
+                      className={`relative min-w-0 rounded-2xl transition ${
                         draggingFile ? "ring-2 ring-accent ring-offset-2 ring-offset-surface" : ""
                       }`}
                     >
                       <TextArea
-                        className="min-h-52 font-mono text-sm"
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        className="min-h-44 w-full font-mono text-base sm:min-h-52 sm:text-sm"
                         placeholder='{"accessToken":"...","sessionToken":"...","user":{"email":"you@example.com"}}'
-                        rows={8}
+                        rows={7}
                         spellCheck={false}
                         variant="secondary"
                       />
                       {draggingFile && (
-                        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-2xl bg-surface/85 backdrop-blur-[2px]">
-                          <span className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-foreground">
+                        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-2xl bg-surface/85 px-3 backdrop-blur-[2px]">
+                          <span className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground">
                             <UploadSimple size={16} weight="bold" />
                             {t("session.dropHint")}
                           </span>
@@ -332,11 +335,11 @@ export function RedeemPage() {
                       )}
                     </div>
                     {fileError ? (
-                      <FieldError>{fileError}</FieldError>
+                      <FieldError className="break-words">{fileError}</FieldError>
                     ) : sessionError ? (
-                      <FieldError>{sessionError}</FieldError>
+                      <FieldError className="break-words">{sessionError}</FieldError>
                     ) : email ? (
-                      <Description>{t("session.account", { email })}</Description>
+                      <Description className="break-all">{t("session.account", { email })}</Description>
                     ) : (
                       <Description>
                         {region ? `${t("verify.country", { name: region })} ` : ""}
@@ -345,9 +348,11 @@ export function RedeemPage() {
                     )}
                   </TextField>
                   {importedFile && !fileError && (
-                    <p className="inline-flex max-w-full items-center gap-1.5 text-sm text-muted">
-                      <FileText className="shrink-0" size={16} />
-                      <span className="truncate">{t("session.imported", { name: importedFile })}</span>
+                    <p className="flex max-w-full items-start gap-1.5 text-sm leading-snug text-muted">
+                      <FileText className="mt-0.5 shrink-0" size={16} />
+                      <span className="min-w-0 break-all">
+                        {t("session.imported", { name: importedFile })}
+                      </span>
                     </p>
                   )}
                 </div>
